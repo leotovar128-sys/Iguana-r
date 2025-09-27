@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta sobre Iguanas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e8b57 0%, #228b22 50%, #32cd32 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2e8b57, #228b22);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: "🦎";
+            font-size: 3rem;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #2e8b57;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .question-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 139, 87, 0.15);
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2e8b57;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #2e8b57;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #2e8b57;
+            background: #f0f8f0;
+        }
+
+        .option input {
+            margin-right: 12px;
+            accent-color: #2e8b57;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #2e8b57;
+            background: #f0f8f0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #2e8b57, #228b22);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 139, 87, 0.4);
+        }
+
+        .results {
+            display: none;
+            padding: 30px;
+            background: #e8f5e8;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 2rem;
+            color: #2e8b57;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .feedback {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .correct {
+            border-left: 4px solid #28a745;
+            background: #d4edda;
+        }
+
+        .incorrect {
+            border-left: 4px solid #dc3545;
+            background: #f8d7da;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦎 Encuesta sobre Iguanas</h1>
+            <p>Reptiles Fascinantes de la Naturaleza</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="iguanaForm">
+                <!-- Pregunta 1 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">1</div>
+                        ¿A qué familia pertenecen las iguanas?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q1a" name="q1" value="a">
+                            <label for="q1a">Gecónidos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1b" name="q1" value="b">
+                            <label for="q1b">Iguánidos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1c" name="q1" value="c">
+                            <label for="q1c">Lacértidos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1d" name="q1" value="d">
+                            <label for="q1d">Escíncidos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">2</div>
+                        ¿En qué tipo de hábitat viven la mayoría de las iguanas?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q2a" name="q2" value="a">
+                            <label for="q2a">Zonas árticas y frías</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2b" name="q2" value="b">
+                            <label for="q2b">Zonas tropicales y subtropicales</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2c" name="q2" value="c">
+                            <label for="q2c">Desiertos extremadamente secos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2d" name="q2" value="d">
+                            <label for="q2d">Montañas de gran altitud</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">3</div>
+                        ¿Cuál es la dieta principal de la iguana verde?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q3a" name="q3" value="a">
+                            <label for="q3a">Exclusivamente carnívora</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3b" name="q3" value="b">
+                            <label for="q3b">Herbívora (hojas, flores y frutos)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3c" name="q3" value="c">
+                            <label for="q3c">Solo peces y crustáceos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3d" name="q3" value="d">
+                            <label for="q3d">Únicamente insectos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">4</div>
+                        ¿Qué característica especial tiene la iguana marina de las Galápagos?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q4a" name="q4" value="a">
+                            <label for="q4a">Puede volar distancias cortas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4b" name="q4" value="b">
+                            <label for="q4b">Se alimenta de algas y nada con facilidad</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4c" name="q4" value="c">
+                            <label for="q4c">Cambia de color completamente</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4d" name="q4" value="d">
+                            <label for="q4d">Vive exclusivamente en cuevas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">5</div>
+                        ¿Cómo se defienden principalmente las iguanas?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="checkbox" id="q5a" name="q5" value="a">
+                            <label for="q5a">Usan su cola como látigo</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" id="q5b" name="q5" value="b">
+                            <label for="q5b">Muerden si es necesario</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" id="q5c" name="q5" value="c">
+                            <label for="q5c">Se camuflan entre la vegetación</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" id="q5d" name="q5" value="d">
+                            <label for="q5d">Pueden soltar parte de su cola</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 6 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">6</div>
+                        ¿Cuál es la importancia ecológica de las iguanas?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q6a" name="q6" value="a">
+                            <label for="q6a">Controlan las poblaciones de peces</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6b" name="q6" value="b">
+                            <label for="q6b">Contribuyen a la dispersión de semillas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6c" name="q6" value="c">
+                            <label for="q6c">Purifican el agua de los ríos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6d" name="q6" value="d">
+                            <label for="q6d">Controlan el clima local</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 7 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">7</div>
+                        Menciona dos tipos de iguanas mencionados en el texto:
+                    </div>
+                    <input type="text" class="text-input" name="q7" placeholder="Ejemplo: Iguana verde, Iguana marina...">
+                </div>
+
+                <!-- Pregunta 8 -->
+                <div class="question-block">
+                    <div class="question-title">
+                        <div class="question-number">8</div>
+                        ¿Qué opinas sobre la importancia de proteger a las iguanas?
+                    </div>
+                    <textarea class="text-input" name="q8" rows="4" placeholder="Comparte tu opinión sobre la conservación de estas especies..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">🦎 Enviar Encuesta</button>
+            </form>
+
+            <div id="results" class="results">
+                <div class="score" id="score"></div>
+                <div id="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'b', // Iguánidos
+            q2: 'b', // Zonas tropicales y subtropicales
+            q3: 'b', // Herbívora
+            q4: 'b', // Se alimenta de algas y nada
+            q5: ['a', 'b', 'c', 'd'], // Todas las formas de defensa
+            q6: 'b' // Dispersión de semillas
+        };
+
+        const explanations = {
+            q1: "Las iguanas pertenecen a la familia de los iguánidos.",
+            q2: "Las iguanas viven principalmente en zonas tropicales y subtropicales como selvas y bosques húmedos.",
+            q3: "La iguana verde es herbívora y se alimenta de hojas, flores y frutos.",
+            q4: "La iguana marina de las Galápagos es única porque se alimenta de algas marinas y nada muy bien.",
+            q5: "Las iguanas tienen múltiples mecanismos de defensa: cola como látigo, mordedura, camuflaje y autotomía caudal.",
+            q6: "Las iguanas son importantes porque ayudan a dispersar semillas, contribuyendo al crecimiento de nueva vegetación."
+        };
+
+        document.getElementById('iguanaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let score = 0;
+            let totalQuestions = 6;
+            let feedback = [];
+
+            // Evaluar preguntas de opción múltiple (q1-q4, q6)
+            ['q1', 'q2', 'q3', 'q4', 'q6'].forEach(question => {
+                const selected = document.querySelector(`input[name="${question}"]:checked`);
+                const isCorrect = selected && selected.value === correctAnswers[question];
+                
+                if (isCorrect) {
+                    score++;
+                    feedback.push(`<div class="feedback correct"><strong>Pregunta ${question.slice(1)}:</strong> ✅ Correcto. ${explanations[question]}</div>`);
+                } else {
+                    feedback.push(`<div class="feedback incorrect"><strong>Pregunta ${question.slice(1)}:</strong> ❌ Incorrecto. ${explanations[question]}</div>`);
+                }
+            });
+
+            // Evaluar pregunta de múltiple selección (q5)
+            const q5Selected = Array.from(document.querySelectorAll('input[name="q5"]:checked')).map(input => input.value);
+            const q5Correct = correctAnswers.q5.every(answer => q5Selected.includes(answer)) && q5Selected.length === correctAnswers.q5.length;
+            
+            if (q5Correct) {
+                score++;
+                feedback.push(`<div class="feedback correct"><strong>Pregunta 5:</strong> ✅ Correcto. ${explanations.q5}</div>`);
+            } else {
+                feedback.push(`<div class="feedback incorrect"><strong>Pregunta 5:</strong> ❌ Incorrecto. ${explanations.q5}</div>`);
+            }
+
+            // Mostrar preguntas abiertas
+            const q7Answer = document.querySelector('input[name="q7"]').value;
+            const q8Answer = document.querySelector('textarea[name="q8"]').value;
+            
+            if (q7Answer.trim()) {
+                feedback.push(`<div class="feedback"><strong>Pregunta 7 (Abierta):</strong> "${q7Answer}"</div>`);
+            }
+            
+            if (q8Answer.trim()) {
+                feedback.push(`<div class="feedback"><strong>Pregunta 8 (Opinión):</strong> "${q8Answer}"</div>`);
+            }
+
+            // Mostrar resultados
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = "";
+            
+            if (percentage >= 90) {
+                message = "🏆 ¡Excelente! Eres un experto en iguanas";
+            } else if (percentage >= 70) {
+                message = "👍 ¡Muy bien! Tienes buenos conocimientos sobre iguanas";
+            } else if (percentage >= 50) {
+                message = "📚 Bien, pero puedes mejorar leyendo más sobre iguanas";
+            } else {
+                message = "📖 Te recomendamos estudiar más el material sobre iguanas";
+            }
+
+            document.getElementById('score').innerHTML = `Puntuación: ${score}/${totalQuestions} (${percentage}%)<br>${message}`;
+            document.getElementById('feedback').innerHTML = feedback.join('');
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
